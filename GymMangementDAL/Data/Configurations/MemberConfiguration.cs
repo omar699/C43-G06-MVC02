@@ -9,9 +9,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace GymMangementDAL.Data.Configurations
 {
-    public class MemberConfiguration : IEntityTypeConfiguration<Member>
+    public class MemberConfiguration :GymUserConfiguration<Member>,IEntityTypeConfiguration<Member>
     {
-        public void Configure(EntityTypeBuilder<Member> builder)
+        public new void Configure(EntityTypeBuilder<Member> builder)
         {
             builder.Property(x => x.CreatedAt)
                 .HasColumnName("JoinDate")
@@ -21,7 +21,7 @@ namespace GymMangementDAL.Data.Configurations
                 .WithOne()
                 .HasForeignKey<HealthRecord>(x => x.Id);
 
-            
+            base.Configure(builder);
         }
     }
 }

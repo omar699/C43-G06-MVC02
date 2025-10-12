@@ -11,10 +11,8 @@ namespace GymMangementDAL.Data.Contexts
 {
     public class GymDbContext : DbContext
     {
-        //public GymDbContexts(DbContextOptions<GymDbContexts> options):base(options) 
-        //{ 
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options) { }
 
-        //}
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());

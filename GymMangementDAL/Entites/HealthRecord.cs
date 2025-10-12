@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GymMangementDAL.Entites
 {
-    [Table("Memebers")]
+    [Table("Members")]
     public class HealthRecord : BaseEntity
     {
         public decimal Height { get; set; }
